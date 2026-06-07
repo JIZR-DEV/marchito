@@ -1,0 +1,98 @@
+:root {
+  --bg: #14110b;
+  --card: #1f1a10;
+  --line: #2e2618;
+  --gold: #d6c478;
+  --text: #f3ead6;
+  --muted: #b6a981;
+  --wither: #8a7a3c;
+}
+* { box-sizing: border-box; }
+body {
+  width: 320px;
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 26px; }
+h1 { margin: 0; font-size: 17px; letter-spacing: .2px; }
+.brand p { margin: 1px 0 0; font-size: 11px; color: var(--muted); }
+
+/* toggle maestro */
+.master { position: relative; cursor: pointer; }
+.master input { opacity: 0; width: 0; height: 0; position: absolute; }
+.track {
+  display: block; width: 42px; height: 24px; border-radius: 999px;
+  background: #4a3f26; transition: background .2s;
+}
+.track::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s;
+}
+.master input:checked + .track { background: var(--gold); }
+.master input:checked + .track::after { transform: translateX(18px); }
+
+.counter { text-align: center; padding: 18px 16px 10px; }
+.counter .big { font-size: 46px; font-weight: 800; line-height: 1; color: var(--gold); }
+.counter .cap { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.counter .week { font-size: 11px; color: var(--wither); margin-top: 8px; }
+
+.platforms { padding: 6px 12px; }
+.pcard {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+}
+.phead { display: flex; align-items: center; justify-content: space-between; }
+.pname { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.pname .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--wither); }
+.pcount { font-size: 11px; color: var(--muted); }
+.modes { display: flex; gap: 6px; margin-top: 10px; }
+.modes label {
+  flex: 1; text-align: center; font-size: 11px; cursor: pointer;
+  padding: 6px 4px; border-radius: 8px; border: 1px solid var(--line);
+  color: var(--muted); user-select: none;
+}
+.modes input { display: none; }
+.modes input:checked + span { color: #2a2010; }
+.modes label:has(input:checked) { background: var(--gold); border-color: var(--gold); }
+.pcard.off { opacity: .45; }
+
+.prefs { padding: 8px 18px 4px; font-size: 12px; color: var(--muted); }
+.prefs strong { color: var(--gold); }
+.prefs .slider { display: block; }
+.prefs input[type=range] { width: 100%; margin: 8px 0 12px; accent-color: var(--gold); }
+.prefs .check { display: flex; align-items: center; gap: 8px; cursor: pointer; padding-bottom: 6px; }
+.prefs .check input { accent-color: var(--gold); width: 16px; height: 16px; }
+.prefs .check em { opacity: .7; font-style: normal; }
+
+.triggers { padding: 6px 18px 2px; }
+.triggers .thead { font-size: 11px; color: var(--wither); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.trow { display: flex; align-items: center; gap: 8px; margin: 5px 0; font-size: 12px; color: var(--muted); }
+.trow .bar { flex: 1; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.trow .bar i { display: block; height: 100%; background: var(--gold); }
+.trow .tn { width: 86px; }
+.trow .tc { width: 22px; text-align: right; color: var(--text); }
+
+footer { padding: 12px 16px 16px; }
+#receipt {
+  width: 100%; cursor: pointer; border: 0; border-radius: 12px;
+  padding: 12px; font-weight: 700; font-size: 14px;
+  background: var(--gold); color: #2a2010;
+}
+#receipt:hover { filter: brightness(1.05); }
+.data { display: flex; gap: 8px; margin-top: 10px; }
+.ghost {
+  flex: 1; cursor: pointer; border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px; font-size: 12px; background: transparent; color: var(--muted);
+}
+.ghost:hover { border-color: var(--gold); color: var(--text); }
+.ghost.danger:hover { border-color: #c2553f; color: #e8a08f; }

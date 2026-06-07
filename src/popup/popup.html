@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">🥀</span>
+      <div>
+        <h1>Marchito</h1>
+        <p>tu feed se marchita mientras lo ves</p>
+      </div>
+    </div>
+    <label class="master">
+      <input type="checkbox" id="enabled" />
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <section class="counter">
+    <div class="big" id="todayTotal">0</div>
+    <div class="cap">videos cortos hoy</div>
+    <div class="week" id="weekLine">— esta semana</div>
+  </section>
+
+  <section class="platforms" id="platforms"><!-- generado por JS --></section>
+
+  <section class="prefs">
+    <label class="slider">
+      Marchitado máximo a los <strong id="decayVal">45</strong> s de scroll
+      <input type="range" id="decaySeconds" min="10" max="120" step="5" />
+    </label>
+    <label class="check">
+      <input type="checkbox" id="journal" />
+      <span>Diario del gatillo <em>— pregunta por qué abriste</em></span>
+    </label>
+  </section>
+
+  <section class="triggers" id="triggersSection" hidden>
+    <div class="thead">Por qué abriste · 7 días</div>
+    <div id="triggersBox"></div>
+  </section>
+
+  <footer>
+    <button id="receipt">🧾 Ver mi recibo semanal</button>
+    <div class="data">
+      <button id="export" class="ghost">Exportar datos</button>
+      <button id="reset" class="ghost danger">Borrar todo</button>
+    </div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

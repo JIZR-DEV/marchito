@@ -1,0 +1,31 @@
+{
+  "name": "marchito",
+  "version": "1.0.0",
+  "description": "Extensión que marchita tu feed de contenido corto mientras lo ves.",
+  "private": true,
+  "scripts": {
+    "test": "node test/run.mjs",
+    "test:browser": "node test/browser.mjs",
+    "test:receipt": "node test/verify-receipt.mjs",
+    "test:viewport": "node test/verify-viewport.mjs",
+    "test:dist": "node test/verify-dist.mjs",
+    "build:firefox": "node tools/build-firefox.mjs",
+    "build:dist": "node tools/build-dist.mjs",
+    "icons": "python tools/make_icons.py"
+  },
+  "keywords": [
+    "browser-extension",
+    "digital-wellbeing",
+    "shorts",
+    "reels",
+    "tiktok"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "jsdom": "^24.1.3",
+    "jszip": "^3.10.1",
+    "playwright": "^1.60.0",
+    "selfsigned": "^5.5.0"
+  }
+}
